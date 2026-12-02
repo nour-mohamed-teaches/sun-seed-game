@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة بذرة الشمس | لعبة التلعيب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--navy:#15355b;--blue:#2d8bd8;--sky:#dff5ff;--yellow:#ffd34e;--green:#3cbf87;--ink:#19304d;--card:rgba(255,255,255,.9);--shadow:0 12px 32px #174c7620}
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff7ff,#fff8d9 52%,#e5fff1);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;border:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5%;background:#ffffffbd;backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;border-bottom:1px solid #fff}
+.brand{font-weight:900;font-size:1.15rem;color:var(--navy);display:flex;align-items:center;gap:9px}.logo{font-size:1.8rem;animation:spinSun 14s linear infinite}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.secondary{background:#eaf6ff;color:var(--navy);padding:9px 14px;border-radius:14px;font-weight:800;transition:.2s}.nav button:hover,.secondary:hover{transform:translateY(-2px);background:#d6eeff}.wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;padding:28px 0 12px}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.2;margin:10px 0;color:var(--navy)}.hero p{font-size:1.08rem;line-height:1.9;max-width:650px}.tag{display:inline-block;padding:7px 13px;border-radius:99px;background:#fff0b7;color:#795300;font-weight:900}.sun-scene{height:310px;position:relative;display:grid;place-items:center}.big-sun{font-size:140px;filter:drop-shadow(0 10px 18px #f7bc2d70);animation:float 3s ease-in-out infinite;z-index:2}.orbit{position:absolute;width:250px;height:250px;border:2px dashed #f1bb43;border-radius:50%;animation:spin 25s linear infinite}.cloud{position:absolute;font-size:48px;animation:cloud 5s ease-in-out infinite}.cloud.c1{top:18px;right:5px}.cloud.c2{bottom:25px;left:5px;animation-delay:-2s}.spark{position:absolute;color:#f2ae00;font-size:28px;animation:twinkle 1.8s infinite alternate}.spark.s1{top:25px;left:35%}.spark.s2{bottom:55px;right:22%}.panel{background:var(--card);border:1px solid #ffffffd9;border-radius:26px;padding:22px;box-shadow:var(--shadow);margin:18px 0}.panel h2{margin:0 0 12px;color:var(--navy)}.startrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.nameinput{padding:13px 16px;border:2px solid #cce9fa;border-radius:14px;min-width:230px;flex:1;outline:none;background:#fff}.nameinput:focus{border-color:var(--blue)}.primary{background:linear-gradient(135deg,#218fe0,#1769b4);color:#fff;padding:13px 22px;border-radius:15px;font-weight:900;box-shadow:0 7px 15px #1680c52b;transition:.2s}.primary:hover{transform:translateY(-3px);box-shadow:0 10px 20px #1680c540}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border-radius:20px;padding:15px;text-align:center;box-shadow:var(--shadow)}.stat .ico{font-size:1.7rem}.stat strong{display:block;font-size:1.4rem;color:var(--navy)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.small{color:#58708a;font-size:.92rem}.map{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px;padding:28px 12px 20px;background:linear-gradient(180deg,#eafaff,#f6fff0);border-radius:22px;border:2px solid #d8f1f5;overflow:hidden}.map:before{content:"";position:absolute;inset:50% 4% auto;height:7px;border-radius:9px;background:repeating-linear-gradient(90deg,#f4ca55 0 20px,#fff2b8 20px 35px);transform:translateY(-50%)}.stage{position:relative;z-index:1;text-align:center;background:#fff;border:2px solid #d6eaf4;border-radius:22px;padding:14px 7px 12px;min-height:160px;transition:.25s;box-shadow:0 7px 15px #184b6a10}.stage:hover{transform:translateY(-5px) rotate(-1deg)}.stage .emoji{font-size:2.3rem;display:block;margin-bottom:7px}.stage h3{font-size:.95rem;margin:4px 0}.stage p{font-size:.75rem;margin:0;color:#61788c}.stage .lock{font-size:1.1rem}.stage.done{border-color:#55c99b;background:#f0fff8}.stage.current{border-color:#f6bd35;box-shadow:0 0 0 4px #ffdf7a55;animation:pulse 2s infinite}.stage.locked{filter:grayscale(.7);opacity:.75}.sunmarker{position:absolute;z-index:4;top:0;right:0;font-size:2.1rem;transform:translate(35%,-45%);animation:float 2s infinite}.stage button{margin-top:9px;background:#eaf6ff;color:#1769b4;padding:6px 10px;border-radius:10px;font-weight:800;font-size:.8rem}.stage.locked button{background:#e6e8eb;color:#697786;cursor:not-allowed}.game-area{display:none}.game-area.active{display:block;animation:rise .35s ease}.question{font-size:1.25rem;font-weight:900;line-height:1.7}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.choice{padding:15px;border:2px solid #d9eaf5;background:#fff;border-radius:16px;text-align:right;font-weight:800;transition:.2s}.choice:hover{border-color:var(--blue);transform:translateY(-2px)}.choice.correct{border-color:#35ba80;background:#e8fff4}.choice.wrong{border-color:#ed7777;background:#fff0f0}.feedback{padding:13px 15px;border-radius:14px;margin:12px 0;font-weight:800;display:none}.feedback.show{display:block}.feedback.good{background:#e4fff2;color:#14774c}.feedback.bad{background:#fff0e9;color:#9b4d20}.game-actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:15px}.progress{height:12px;background:#e6eff6;border-radius:99px;overflow:hidden;margin:12px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,#46c58e,#ffd34e);transition:width .35s}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.badge-row{display:flex;gap:12px;flex-wrap:wrap}.badge-card{flex:1;min-width:120px;text-align:center;background:#fff;border-radius:18px;padding:15px;border:2px solid #edf1f4}.badge-card .medal{font-size:2.6rem;display:block}.badge-card.earned{background:#fff9df;border-color:#f6cf57}.badge-card.locked-badge{opacity:.55;filter:grayscale(1)}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:right;padding:12px;border-bottom:1px solid #e7eff4}.table th{color:#54708b}.table tr:first-child td{font-weight:900;color:#9b7200}.certificate{display:none;background:#fffdf2;border:10px double #e3bd4e;border-radius:10px;padding:30px;text-align:center;position:relative}.certificate.show{display:block}.certificate h2{font-size:2rem;color:#9a7415}.certificate .cert-name{font-size:1.8rem;font-weight:900;color:#175e99;border-bottom:2px dashed #e3bd4e;display:inline-block;padding:8px 25px}.cert-sun{font-size:3.5rem}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16395c;color:white;padding:12px 20px;border-radius:14px;box-shadow:var(--shadow);z-index:99;display:none}.toast.show{display:block;animation:rise .25s}.mini-tile{display:inline-flex;align-items:center;justify-content:center;margin:6px;padding:12px 16px;border:2px solid #cfe5f2;border-radius:14px;background:#fff;font-weight:800;min-width:125px}.mini-tile.selected{background:#fff0b7;border-color:#efbd35}.mini-tile.correct{background:#e4fff2;border-color:#35ba80}.footer{text-align:center;color:#6d8296;padding:24px 0;font-size:.85rem}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinSun{to{transform:rotate(360deg)}}@keyframes cloud{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}@keyframes twinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}@keyframes pulse{50%{box-shadow:0 0 0 8px #ffdf7a30}}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.sun-scene{height:210px}.big-sun{font-size:100px}.orbit{width:185px;height:185px}.stats{grid-template-columns:repeat(2,1fr)}.map{grid-template-columns:repeat(2,1fr)}.map:before{display:none}.dashboard-grid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.stage{min-height:145px}}
+@media print{body{background:white}.topbar,.hero,.panel:not(.certificate),.footer,.nav{display:none!important}.certificate{display:block!important;box-shadow:none;margin:20px}.wrap{padding:0}}
+
+/* Game UI upgrade */
+:root{--navy:#102b50;--blue:#237bd0;--yellow:#ffca3a;--green:#25ad79;--shadow:0 18px 42px #174c7624}
+body{background:radial-gradient(circle at 12% 8%,#fff5c8 0 8%,transparent 25%),radial-gradient(circle at 90% 28%,#d8f6ff 0 9%,transparent 27%),linear-gradient(145deg,#e7f8ff,#fff9e8 52%,#e8fff2);background-attachment:fixed}
+.topbar{padding:12px 5%;box-shadow:0 8px 24px #174c7610}
+.brand{font-size:1.25rem}.logo{display:inline-grid;place-items:center;width:42px;height:42px;background:#fff3c4;border-radius:14px}
+.nav button{border:1px solid #d8eafa}
+.wrap{max-width:1180px}
+.hero{padding:36px 0 20px}
+.hero>div:first-child{background:#ffffffa8;border:1px solid #fff;border-radius:30px;padding:25px;box-shadow:var(--shadow)}
+.hero h1{letter-spacing:-1px;text-shadow:0 3px 0 #fff}
+.sun-scene{background:radial-gradient(circle,#fff7d6 0 25%,#ffffff50 26% 58%,transparent 59%);border-radius:50%}
+.big-sun{filter:drop-shadow(0 12px 20px #eeb52c88)}
+.panel{border:1px solid #ffffff;background:#ffffffd9;backdrop-filter:blur(10px);box-shadow:var(--shadow);border-radius:28px;padding:24px}
+.panel h2{font-size:1.45rem}
+.stat{border:1px solid #e5f0f7;box-shadow:0 8px 20px #184b6a0b;transition:.2s}
+.stat:hover{transform:translateY(-4px)}
+.stat strong{font-size:1.65rem}
+.map{gap:14px;padding:28px 14px;background:linear-gradient(135deg,#e5f8ff,#f3fff1);border:1px solid #cceaf0}
+.stage{border:2px solid #e0edf4;box-shadow:0 10px 18px #184b6a12;min-height:178px}
+.stage.done{background:linear-gradient(145deg,#effff7,#fff)}
+.stage.current{background:linear-gradient(145deg,#fff9df,#fff);border-color:#f0bd36}
+.stage button{padding:8px 13px}
+.primary{background:linear-gradient(135deg,#2898e8,#145da8);box-shadow:0 8px 18px #1680c533}
+.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.game-area{border:2px solid #d9edf8;background:linear-gradient(145deg,#fff,#f3fbff)}
+#gameArea{position:relative;overflow:hidden}
+#gameArea:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#27bd88,#ffd34e,#2996e7)}
+.question{font-size:clamp(1.2rem,2.4vw,1.55rem);background:#f1f9ff;border:1px solid #dceefa;border-radius:20px;padding:18px 20px;margin:12px 0}
+.choice{min-height:66px;border-radius:18px;border:2px solid #e0edf5;box-shadow:0 5px 12px #184b6a08;font-size:1rem}
+.choice:disabled{cursor:default;opacity:1}
+.choice.correct{box-shadow:0 0 0 3px #35ba8020}
+.choice.wrong{background:#fff1f1}
+.feedback{border:1px solid transparent;line-height:1.8}
+.feedback.good{border-color:#b8f0d5}.feedback.bad{border-color:#ffd4bd}
+.progress{height:14px;background:#e9f0f5;border:1px solid #dce8ef}
+.progress div{border-radius:99px}
+.badge-card{box-shadow:0 7px 15px #184b6a0a}
+.mini-tile{cursor:pointer;transition:.2s}.mini-tile:hover{transform:translateY(-3px);border-color:#79bce9}
+.mini-tile.selected{box-shadow:0 0 0 3px #ffdf7a55}
+.toast{font-weight:800;border:1px solid #ffffff35}
+.footer{font-weight:700}
+#gameArea .game-actions{position:relative}
+@media(max-width:760px){.hero>div:first-child{padding:20px}.panel{padding:17px}.stage{min-height:160px}.nav{width:100%}.nav button{flex:1;padding:8px 7px;font-size:.82rem}}
+
+
+/* Premium adventure-game interface */
+:root{--gold:#f4bd35;--silver:#b8c4d2;--bronze:#c88958;--mint:#49c89a}
+body{background:
+ radial-gradient(circle at 8% 18%,#fff4c9 0 5%,transparent 20%),
+ radial-gradient(circle at 92% 76%,#d8f8ee 0 7%,transparent 22%),
+ linear-gradient(145deg,#eaf8ff 0%,#fff9e8 48%,#eafff4 100%);background-attachment:fixed}
+.topbar{gap:18px;box-shadow:0 8px 30px #123b5b12}
+.brand{white-space:nowrap}
+.nav{justify-content:flex-end}
+.nav button{border:1px solid #dcebf4;background:#fff;color:#315474;box-shadow:0 4px 12px #234b6810}
+.nav button.active{background:linear-gradient(135deg,#247ec3,#155b9b);color:#fff;border-color:transparent;box-shadow:0 7px 18px #176db633}
+.page-section{display:none!important;animation:pageIn .42s cubic-bezier(.2,.75,.25,1)}
+.page-section.active-page{display:block!important}
+#home.active-page{display:grid!important}
+#gameArea.active-page,#miniGameArea.active-page{display:block!important}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.wrap{max-width:1240px;min-height:calc(100vh - 100px)}
+.hero{padding-top:32px}
+.hero>div:first-child{border:1px solid #fff;border-radius:32px;box-shadow:0 22px 55px #194a6b18}
+.hero h1{font-size:clamp(2.3rem,5vw,4.2rem)}
+.hero p{line-height:2}
+.sun-scene{min-height:360px;overflow:visible}
+.sprout-buddy{position:absolute;z-index:5;bottom:7px;left:50%;transform:translateX(-50%);width:160px;height:190px;display:flex;align-items:center;justify-content:center;animation:buddyBounce 2.8s ease-in-out infinite;filter:drop-shadow(0 14px 15px #315c3b24)}
+.buddy-face{position:absolute;z-index:3;top:52px;font-size:40px;background:#fff4d4;border:5px solid #67b978;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;box-shadow:inset 0 -5px #f0d89a}
+.buddy-leaf{position:absolute;top:22px;font-size:55px;z-index:4;transform-origin:bottom center}
+.buddy-leaf.left{left:12px;transform:rotate(-35deg);animation:leafWave 2s infinite}
+.buddy-leaf.right{right:8px;transform:rotate(35deg) scaleX(-1);animation:leafWave 2s infinite reverse}
+.buddy-pot{position:absolute;bottom:0;font-size:100px;z-index:2}
+.buddy-caption{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1px solid #dceef4;padding:7px 15px;border-radius:99px;font-size:.82rem;font-weight:900;color:#39714f;box-shadow:0 6px 16px #174c7615}
+@keyframes buddyBounce{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes leafWave{0%,100%{rotate:0deg}50%{rotate:12deg}}
+.panel{box-shadow:0 20px 50px #16496c17;border:1px solid #ffffff;border-radius:30px;padding:clamp(18px,3vw,30px)}
+.panel h2{font-size:1.65rem}
+.section-head{margin-bottom:12px}
+.stat{border-radius:24px;border:1px solid #e4f0f5;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#e9f8ff;left:-30px;top:-36px;z-index:0}
+.stat>*{position:relative;z-index:1}
+.stat .ico{font-size:2rem;animation:iconFloat 3s ease-in-out infinite}
+@keyframes iconFloat{50%{transform:translateY(-5px) rotate(-4deg)}}
+.map{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:30px 18px;background:
+ radial-gradient(circle at 15% 20%,#fff 0 3px,transparent 4px),
+ linear-gradient(135deg,#e3f8ff,#f2ffed);border-radius:28px}
+.stage{border-radius:24px;min-height:195px;padding:18px 10px;background:linear-gradient(160deg,#fff,#f9fdff);border:2px solid #e0edf5;box-shadow:0 10px 20px #184b6a10}
+.stage .emoji{font-size:2.8rem;filter:drop-shadow(0 4px 4px #173d451a)}
+.stage.done{border-color:#60cda1;background:linear-gradient(145deg,#effff7,#fff)}
+.stage.current{border-color:#f1c24d;background:linear-gradient(145deg,#fff8dd,#fff);box-shadow:0 0 0 5px #ffdf7a44,0 12px 22px #e8b73920}
+.stage.locked{opacity:.67;filter:grayscale(.85);background:repeating-linear-gradient(135deg,#f1f4f6,#f1f4f6 10px,#e9eef1 10px,#e9eef1 20px)}
+.stage button{border-radius:12px;padding:9px 12px}
+.stage.current button{background:#1d79bf;color:white}
+.stage.done button{background:#dff8eb;color:#16734e}
+.stage.locked button{background:#dce3e8}
+.level-strip{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:20px 0;background:linear-gradient(110deg,#fff8dc,#fff,#effaff);border:1px solid #f2e3ad;border-radius:22px}
+.level-emblem{font-size:2.4rem;background:#fff;border-radius:18px;padding:6px 12px;box-shadow:0 5px 12px #a9812815}
+.level-copy{flex:1;display:grid;gap:3px}.level-copy span{font-size:.82rem;color:#6a8094}
+.xp-number{font-size:.88rem;color:#8b6714;white-space:nowrap}
+.xp-progress{height:9px;margin:7px 0 0;background:#e7edf2}.xp-progress div{background:linear-gradient(90deg,#eebc39,#ffe17c)}
+.badge-card{border-radius:22px;min-width:145px;border:2px solid #e8edf1;transition:.25s}
+.badge-card.earned{box-shadow:0 10px 22px #c59b3c20;transform:translateY(-2px)}
+.badge-card.earned:nth-child(1){border-color:#c88958;background:linear-gradient(150deg,#fff3e8,#fff)}
+.badge-card.earned:nth-child(2){border-color:#b8c4d2;background:linear-gradient(150deg,#f2f6fa,#fff)}
+.badge-card.earned:nth-child(3){border-color:#f0c64d;background:linear-gradient(150deg,#fff7d8,#fff)}
+.certificate{border:12px double #dfb94e;border-radius:24px;background:radial-gradient(circle at center,#fff 0%,#fffdf1 65%,#fff5d8 100%);box-shadow:inset 0 0 0 7px #fff}
+.certificate h2{letter-spacing:.5px}
+.companion{position:fixed;z-index:30;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;background:#ffffffed;border:1px solid #dceef4;border-radius:20px;box-shadow:0 12px 30px #143e5b24;max-width:min(300px,calc(100vw - 30px));backdrop-filter:blur(12px)}
+.companion-avatar{font-size:2rem;background:#eaffed;border-radius:15px;padding:5px;animation:buddyBounce 2.4s infinite}
+.companion div:nth-child(2){display:grid;line-height:1.4}.companion b{font-size:.82rem;color:#235b46}.companion span{font-size:.72rem;color:#60788b}
+.companion button{background:#fff3cb;border-radius:12px;padding:8px}
+.ambient{position:fixed;z-index:-1;pointer-events:none;font-size:2rem;opacity:.35;animation:ambientDrift 8s ease-in-out infinite}
+.ambient-one{top:24%;left:3%}.ambient-two{top:68%;right:3%;animation-delay:-4s}
+@keyframes ambientDrift{50%{transform:translateY(-18px) rotate(18deg)}}
+.toast{border-radius:18px;box-shadow:0 12px 35px #102b5040}
+.choice{border-radius:20px;min-height:68px}
+.choice.correct{background:linear-gradient(135deg,#e4fff2,#fff);border-color:#48bf8b}
+.choice.wrong{background:linear-gradient(135deg,#fff0ed,#fff);border-color:#e98c7c}
+.game-area{background:linear-gradient(150deg,#fff,#f1faff)}
+#gameArea .question{background:linear-gradient(110deg,#eff9ff,#fff);border:1px solid #d8edf8}
+#questionVisual{animation:iconFloat 3s infinite}
+.mini-tile{border-radius:18px;box-shadow:0 7px 14px #174c7610}
+#leaderContent .table{background:#fff;border-radius:18px;overflow:hidden}
+#leaderContent .table th{background:#eff8ff}
+#leaderContent .table tr:nth-child(1) td{background:#fff8df}
+.footer{padding-bottom:95px}
+@media(max-width:900px){.topbar{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.nav button{font-size:.75rem;padding:9px 5px}.hero{grid-template-columns:1fr}.sun-scene{min-height:300px}.map{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 10px}.stage{min-height:180px}.level-strip{flex-wrap:wrap}.xp-number{width:100%;text-align:left}.companion{left:10px;bottom:10px}.footer{padding-bottom:100px}}
+@media print{.companion,.ambient,.topbar{display:none!important}.page-section{display:none!important}#certificatePanel{display:block!important}.certificate{display:block!important}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">☀️</span> رحلة بذرة الشمس</div><nav class="nav" aria-label="القائمة الرئيسية">
+<button data-page="home" onclick="goTo('home')">🏠 الرئيسية</button>
+<button data-page="journey" onclick="goTo('journey')">🗺️ خريطة المراحل</button>
+<button data-page="dashboard" onclick="goTo('dashboard')">📊 إنجازاتي</button>
+<button data-page="miniGames" onclick="goTo('miniGames')">🎮 الألعاب</button>
+<button data-page="leaderboard" onclick="goTo('leaderboard')">🏆 المتصدرون</button>
+<button data-page="certificatePanel" onclick="goTo('certificatePanel')">📜 الشهادة</button>
+</nav></header>
+<main class="wrap">
+<section class="hero page-section active-page" id="home">
+ <div><span class="tag">🎮 لعبة علوم تفاعلية • الصف الابتدائي</span><h1>من بذرة صغيرة<br>إلى نبات قوي! 🌱</h1><p>انطلق في مغامرة مع الشمس، واجمع النقاط وأجب عن الأسئلة وافتح المراحل واحدة تلو الأخرى. كل إجابة صحيحة تقرّبك من شارتك وشهادتك العلمية!</p>
+ <div class="startrow"><input id="studentName" class="nameinput" maxlength="28" placeholder="اكتب اسم الطالب هنا ✍️" aria-label="اسم الطالب"><button class="primary" onclick="startGame()">ابدأ المغامرة 🚀</button></div><p class="small">💡 تذكّر: النبات يحتاج إلى ضوء الشمس والماء والهواء لينمو جيدًا.</p></div>
+ <div class="sun-scene" aria-label="الشمس وشخصية نبتة الكرتونية">
+<div class="orbit"></div><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="spark s1">✦</span><span class="spark s2">✧</span>
+<div class="big-sun">☀️</div>
+<div class="sprout-buddy" role="img" aria-label="نونو نبتة كرتونية"><span class="buddy-leaf left">🍃</span><span class="buddy-face">😊</span><span class="buddy-leaf right">🌿</span><span class="buddy-pot">🪴</span></div>
+<div class="buddy-caption">أنا نونو! هيا نزرع المعرفة 🌱</div></div>
+</section>
+<section class="panel page-section" id="journey"><div class="section-head"><div><h2>🗺️ خريطة رحلة النمو</h2><div class="small">الشمس المتحركة توضّح مرحلتك الحالية. اجتز المرحلة لفتح التالية.</div></div><span class="tag" id="stageCount">0 / 5 مراحل • 50 سؤالًا</span></div>
+<div class="map" id="stageMap"></div></section>
+<section class="panel page-section" id="dashboard"><div class="section-head"><h2>📊 لوحة الطالب</h2><div class="startrow" style="margin:0;align-items:center"><span class="small" id="playerLabel">لم تبدأ الرحلة بعد</span><button class="secondary" onclick="resetProgress()">↻ تصفير التقدم</button></div></div>
+<div class="stats"><div class="stat"><div class="ico">⭐</div><strong id="points">0</strong><span>النقاط</span></div><div class="stat"><div class="ico">🎯</div><strong id="completed">0/5</strong><span>المراحل المكتملة</span></div><div class="stat"><div class="ico">🔥</div><strong id="streak">0</strong><span>إجابات صحيحة</span></div><div class="stat"><div class="ico">🏅</div><strong id="badgeCount">0</strong><span>الشارات</span></div></div>
+<div class="level-strip">
+<div class="level-emblem">🎖️</div><div class="level-copy"><b id="levelName">المستوى 1 • مستكشف البذور</b><span id="levelHint">اجمع النقاط لتصل إلى المستوى التالي</span><div class="progress xp-progress"><div id="xpProgress"></div></div></div><strong class="xp-number" id="xpText">0 / 100 XP</strong>
+</div>
+<div class="progress"><div id="overallProgress"></div></div><div class="small" id="progressText">ابدأ اللعب لتظهر إنجازاتك هنا.</div>
+<div class="dashboard-grid"><div><h3>🎖️ شارات الإنجاز</h3><div class="badge-row" id="badges"></div></div><div><h3>🌿 تذكّر ما تعلّمته</h3><ul><li>ضوء الشمس يساعد النبات على صنع غذائه.</li><li>يحتاج النبات إلى الماء والهواء لينمو جيدًا.</li><li>يبدأ نمو النبات من بذرة، ثم يخرج الجذر ويظهر البرعم وتنمو الساق والأوراق.</li></ul></div></div></section>
+<section class="panel page-section" id="miniGames"><div class="section-head"><h2>🎮 ركن الألعاب المصغّرة</h2><span class="small">تدريبات إضافية متنوعة</span></div>
+<div class="dashboard-grid">
+<div class="stat"><div class="ico">🧩</div><b>لعبة ترتيب النمو</b><p class="small">رتّب المراحل من البذرة إلى النبات الأكبر.</p><button class="primary" onclick="startMini('order')">العب الآن</button></div>
+<div class="stat"><div class="ico">🔗</div><b>لعبة المطابقة</b><p class="small">طابق كل جزء من النبات مع وظيفته.</p><button class="primary" onclick="startMini('match')">العب الآن</button></div>
+<div class="stat"><div class="ico">✅</div><b>صح أم خطأ</b><p class="small">اختبر معلوماتك بسرعة.</p><button class="primary" onclick="startMini('truefalse')">العب الآن</button></div>
+<div class="stat"><div class="ico">🔎</div><b>مهمة اكتشاف الخطأ</b><p class="small">اختر العبارة العلمية غير الصحيحة.</p><button class="primary" onclick="startMini('spot')">العب الآن</button></div>
+</div></section>
+<section class="panel game-area page-section" id="miniGameArea"><div class="section-head"><h2 id="miniTitle">لعبة مصغرة</h2><span class="tag" id="miniPoints">+10 نقاط</span></div><div id="miniPrompt" class="question"></div><div id="miniBody"></div><div id="miniFeedback" class="feedback"></div><div class="game-actions"><button class="secondary" onclick="closeMini()">إغلاق اللعبة</button><button class="primary" id="miniCheck" onclick="checkMini()">تحقق من إجابتي</button><button class="primary hidden" id="miniNext" onclick="nextMini()">التالي ➜</button></div></section>
+<section class="panel game-area page-section" id="gameArea"><div class="section-head"><div><span class="tag" id="gameStageTag">المرحلة الأولى</span><h2 id="gameTitle">مهمة الشمس</h2></div><div class="small" id="questionCount">السؤال 1</div></div><div class="progress"><div id="questionProgress"></div></div><div id="questionVisual" style="font-size:3.2rem;text-align:center;margin:8px">🌱☀️</div><div class="question" id="questionText"></div><div class="choices" id="choices"></div><div id="feedback" class="feedback"></div><div class="game-actions"><button class="secondary" onclick="goTo('journey')">↩️ العودة للخريطة</button><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>التالي ➜</button></div></section>
+
+<section class="panel page-section" id="leaderboard"><div class="section-head"><h2>🏆 لوحة المتصدرين</h2><span class="small">ترتيب المستكشفين حسب النقاط والإنجازات</span></div><div id="leaderContent" class="small">أكمل مرحلة لتظهر نتيجتك هنا.</div><p class="small">ملاحظة: هذه نسخة تعمل محليًا في المتصفح؛ لوحة المتصدرين محفوظة على نفس الجهاز فقط.</p></section>
+<section class="panel page-section" id="certificatePanel"><h2>📜 شهادة إنجاز المستكشف الصغير</h2><p>أكمل المراحل الخمس لتحصل على شهادة رحلتك العلمية.</p><div class="certificate" id="certificate"><div class="cert-sun">☀️🌿</div><h2>شهادة إنجاز علمية</h2><p>تُمنح هذه الشهادة إلى الطالب/ة</p><div class="cert-name" id="certName">اسم الطالب</div><p>لإتمامه مغامرة <b>ضوء الشمس والنمو</b> واجتياز مراحل التعلّم بنجاح.</p><p>النقاط النهائية: <b id="certPoints">0</b> ⭐</p><div style="font-size:1.5rem">🥉 🥈 🥇</div><p>المستكشف الصغير 🌱</p><button class="primary" onclick="window.print()">🖨️ اطبع الشهادة / احفظها PDF</button></div><div id="certLocked" class="small">🔒 الشهادة ستظهر بعد إتمام جميع المراحل.</div></section>
+<div class="footer">صُممت للتعلّم باللعب • ضوء الشمس والنمو ☀️🌱</div>
+</main><aside class="companion" id="companion"><div class="companion-avatar">🌱</div><div><b>نونو صديقك</b><span id="buddyMessage">مستعد للمغامرة؟ ✨</span></div><button onclick="buddyTip()" aria-label="نصيحة من نونو">💡</button></aside>
+<div class="ambient ambient-one">✨</div><div class="ambient ambient-two">🌼</div>
+<div class="toast" id="toast"></div>
+<script>
+const stages=[
+{title:"نداء الشمس",emoji:"☀️",desc:"أهمية ضوء الشمس",visual:"☀️🌱",questions:[{q:"لماذا تحتاج النباتات إلى ضوء الشمس؟",opts:["لتصنع غذاءها وتنمو", "لكي تختفي", "لكي تتوقف عن النمو", "لتحصل على الماء فقط"],a:0,exp:"ضوء الشمس يساعد النبات على صنع غذائه والنمو.",points:10},{q:"أي نبات نتوقع أن ينمو بصورة أفضل؟",opts:["نبات يحصل على ضوء مناسب", "نبات لا يحصل على ضوء", "نبات بلا ماء وهواء", "لا فرق بينهما دائمًا"],a:0,exp:"النبات الذي يحصل على ضوء مناسب يستطيع صنع غذائه وينمو بصورة أفضل.",points:10},{q:"صح أم خطأ: الضوء غير مهم لنمو النباتات.",opts:["صح", "خطأ"],a:1,exp:"العبارة خطأ؛ الضوء مهم لنمو النباتات.",points:10},{q:"ما العامل الذي يساعد النبات على صنع غذائه؟",opts:["ضوء الشمس", "الحجر", "الصوت", "الرمل فقط"],a:0,exp:"ضوء الشمس يساعد النبات على صنع غذائه.",points:10},{q:"ما الذي قد يحدث للنبات إذا لم يحصل على ضوء كافٍ؟",opts:["قد يتأثر نموه", "ينمو دائمًا بصورة أفضل", "لا يحتاج إلى أي شيء", "يتحول إلى بذرة فورًا"],a:0,exp:"قلة الضوء قد تؤثر في نمو النبات.",points:10},{q:"اختر العبارة الصحيحة.",opts:["النبات الذي يحصل على ضوء مناسب ينمو بصورة أفضل", "كل النباتات لا تحتاج إلى ضوء", "الضوء يمنع النمو دائمًا", "ضوء الشمس لا فائدة منه"],a:0,exp:"الضوء المناسب يساعد النبات على النمو بصورة أفضل.",points:10},{q:"أي مصدر يمد النبات بالضوء؟",opts:["الشمس", "الجذور", "التربة", "البذرة"],a:0,exp:"الشمس هي مصدر الضوء الذي يساعد النبات على صنع غذائه.",points:10},{q:"صح أم خطأ: ضوء الشمس يساعد النبات على صنع الغذاء.",opts:["صح", "خطأ"],a:0,exp:"صحيح، ضوء الشمس يساعد النبات على صنع غذائه.",points:10},{q:"أي اختيار يصف دور الشمس في نمو النبات؟",opts:["تساعده على صنع غذائه", "تمتص الماء بدل الجذور", "تكوّن التربة", "تمنع ظهور الأوراق"],a:0,exp:"الشمس تساعد النبات على صنع غذائه.",points:10},{q:"لو كان أمامك نباتان، أحدهما يحصل على ضوء مناسب والآخر لا يحصل عليه، أيهما تتوقع أن ينمو أفضل؟",opts:["النبات الذي يحصل على ضوء مناسب", "النبات الذي لا يحصل على ضوء", "كلاهما لا يمكن أن ينمو أبدًا", "لا يمكن أن يحتاج أي نبات إلى ضوء"],a:0,exp:"الضوء المناسب يساعد النبات على النمو بصورة أفضل.",points:10}]},
+{title:"احتياجات النبات",emoji:"💧",desc:"الماء والهواء والضوء",visual:"💧🌬️☀️",questions:[{q:"ما الذي يحتاج إليه النبات لكي ينمو جيدًا؟",opts:["ضوء الشمس والماء والهواء", "الضوء فقط", "الماء فقط", "التربة دون أي شيء آخر"],a:0,exp:"يحتاج النبات إلى ضوء الشمس والماء والهواء لينمو جيدًا.",points:10},{q:"ما الجزء الذي يمتص الماء من التربة؟",opts:["الأوراق", "الجذور", "الزهرة", "الثمرة"],a:1,exp:"الجذور تمتص الماء من التربة.",points:10},{q:"صح أم خطأ: لا يحتاج النبات إلى الماء أثناء نموه.",opts:["صح", "خطأ"],a:1,exp:"يحتاج النبات إلى الماء لينمو.",points:10},{q:"أي ثلاثة أشياء يحتاج إليها النبات لينمو جيدًا؟",opts:["ضوء الشمس والماء والهواء", "الألعاب والكتب والضوء", "الماء فقط", "الهواء فقط"],a:0,exp:"يحتاج النبات إلى ضوء الشمس والماء والهواء.",points:10},{q:"أي جزء يمتص الماء من التربة؟",opts:["الجذور", "الأوراق", "البرعم", "البذرة فقط"],a:0,exp:"الجذور تمتص الماء من التربة.",points:10},{q:"ما الذي يحتاج إليه النبات لكي يعيش وينمو؟",opts:["الهواء", "إغلاقه داخل صندوق بلا هواء", "منع الماء عنه", "إزالة الجذور"],a:0,exp:"يحتاج النبات إلى الهواء لكي يعيش وينمو.",points:10},{q:"اختر العبارة غير الصحيحة.",opts:["النبات لا يحتاج إلى الماء", "النبات يحتاج إلى الهواء", "النبات يحتاج إلى ضوء مناسب", "الجذور تمتص الماء"],a:0,exp:"النبات يحتاج إلى الماء لينمو.",points:10},{q:"أي جزء يرتبط بامتصاص الماء من التربة؟",opts:["الجذور", "الأوراق", "الساق فقط", "البرعم"],a:0,exp:"الجذور هي التي تمتص الماء من التربة.",points:10},{q:"صح أم خطأ: يحتاج النبات إلى الضوء والماء والهواء لينمو بصورة جيدة.",opts:["صح", "خطأ"],a:0,exp:"هذه من احتياجات النبات الأساسية الواردة في الدرس.",points:10},{q:"ما وظيفة الجذور المذكورة في الدرس؟",opts:["امتصاص الماء من التربة", "صنع ضوء الشمس", "إيقاف نمو النبات", "تكوين الهواء"],a:0,exp:"الجذور تمتص الماء من التربة.",points:10}]},
+{title:"سرّ البذرة",emoji:"🌰",desc:"بداية حياة النبات",visual:"🌰✨🌱",questions:[{q:"بماذا يبدأ نمو النبات؟",opts:["ببذرة", "بورقة كبيرة", "بزهرة مكتملة", "بثمرة ناضجة دائمًا"],a:0,exp:"تبدأ حياة كثير من النباتات من بذرة صغيرة.",points:10},{q:"ما المرحلة التي تظهر بعد خروج الجذر؟",opts:["ظهور البرعم", "النبات الأكبر مباشرة", "اختفاء البذرة", "نمو الثمار أولًا"],a:0,exp:"بعد خروج الجذر يظهر البرعم.",points:10},{q:"صح أم خطأ: تبدأ حياة كثير من النباتات من بذرة صغيرة.",opts:["صح", "خطأ"],a:0,exp:"صحيح، تبدأ حياة كثير من النباتات من بذرة صغيرة.",points:10},{q:"أي مما يلي ليس مرحلة في تسلسل نمو النبات المعروض؟",opts:["اختفاء النبات", "خروج الجذر", "ظهور البرعم", "الساق والأوراق"],a:0,exp:"يتضمن التسلسل البذرة والجذر والبرعم والساق والأوراق ثم نباتًا أكبر.",points:10},{q:"ما الذي يخرج من البذرة في بداية التسلسل؟",opts:["الجذر", "ورقة كبيرة دائمًا", "نبات أكبر", "زهرة مكتملة"],a:0,exp:"يبدأ التسلسل بخروج الجذر بعد البذرة.",points:10},{q:"أي شيء يمثل بداية رحلة النبات؟",opts:["بذرة صغيرة", "أوراق كثيرة", "نبات كبير", "ساق طويلة"],a:0,exp:"تبدأ رحلة النمو ببذرة صغيرة.",points:10},{q:"لماذا نرتب مراحل نمو النبات؟",opts:["لفهم انتقاله من بذرة إلى نبات أكبر", "لإزالة حاجة النبات للضوء", "لجعل النبات يتوقف عن النمو", "لأن الجذور لا أهمية لها"],a:0,exp:"ترتيب المراحل يساعدنا على فهم نمو النبات.",points:10},{q:"ما الذي يأتي أولًا في رحلة النمو؟",opts:["البذرة", "الأوراق", "نبات أكبر", "ظهور البرعم"],a:0,exp:"البذرة هي أول مرحلة في التسلسل.",points:10},{q:"صح أم خطأ: البذرة هي بداية نمو نبات جديد.",opts:["صح", "خطأ"],a:0,exp:"صحيح، البذرة بداية نمو نبات جديد.",points:10},{q:"أي اختيار يصف البذرة؟",opts:["بداية نمو نبات جديد", "مصدر ضوء النبات", "جزء يمتص الماء من التربة", "الهواء الذي يحتاج إليه النبات"],a:0,exp:"البذرة تمثل بداية نمو نبات جديد.",points:10}]},
+{title:"رتّب رحلة النمو",emoji:"🌿",desc:"رتّب مراحل نمو النبات",visual:"🌰➡️🌱➡️🌿",questions:[{q:"ما الترتيب الصحيح لمراحل نمو النبات؟",opts:["بذرة ← خروج الجذر ← ظهور البرعم ← الساق والأوراق ← نبات أكبر", "نبات أكبر ← بذرة ← جذر", "أوراق ← بذرة ← نبات أكبر", "برعم ← بذرة ← جذر"],a:0,exp:"هذا هو ترتيب مراحل النمو الوارد في الدرس.",points:15},{q:"أي مرحلة تأتي بعد ظهور البرعم؟",opts:["الساق والأوراق", "البذرة", "خروج الجذر", "بداية الرحلة من جديد"],a:0,exp:"بعد ظهور البرعم تنمو الساق والأوراق.",points:10},{q:"ما المرحلة الأخيرة في تسلسل نمو النبات؟",opts:["نبات أكبر", "البذرة", "خروج الجذر", "ظهور البرعم"],a:0,exp:"المرحلة الأخيرة هي أن يصبح النبات أكبر.",points:10},{q:"ماذا يأتي أولًا؟",opts:["البذرة", "الأوراق", "نبات أكبر", "ظهور البرعم"],a:0,exp:"البذرة هي أول مرحلة في التسلسل.",points:10},{q:"ماذا يأتي بعد الساق والأوراق؟",opts:["نبات أكبر", "البذرة", "خروج الجذر", "ظهور البرعم"],a:0,exp:"بعد الساق والأوراق يصبح النبات أكبر.",points:10},{q:"أي جزء يظهر قبل الساق والأوراق؟",opts:["البرعم", "النبات الأكبر", "الأوراق قبل البذرة", "الجذر بعد الأوراق"],a:0,exp:"يظهر البرعم قبل نمو الساق والأوراق.",points:10},{q:"ما أفضل وصف لنمو النبات؟",opts:["مراحل متتابعة من بذرة إلى نبات أكبر", "يبدأ بأوراق ثم يعود بذرة", "يبدأ بنبات كبير ثم يصغر دائمًا", "لا توجد مراحل للنمو"],a:0,exp:"يمر النبات بمراحل متتابعة من البذرة إلى النبات الأكبر.",points:10},{q:"ما المرحلة التي تأتي مباشرة بعد البذرة؟",opts:["خروج الجذر", "ظهور البرعم", "نبات أكبر", "الساق والأوراق"],a:0,exp:"بعد البذرة يأتي خروج الجذر.",points:10},{q:"أي تسلسل يبدأ بداية صحيحة؟",opts:["بذرة ثم خروج الجذر", "أوراق ثم بذرة", "نبات أكبر ثم بذرة", "برعم ثم بذرة"],a:0,exp:"تبدأ المراحل بالبذرة ثم خروج الجذر.",points:10},{q:"صح أم خطأ: الساق والأوراق تأتي بعد ظهور البرعم.",opts:["صح", "خطأ"],a:0,exp:"صحيح، الساق والأوراق تأتي بعد ظهور البرعم.",points:10}]},
+{title:"خبير النمو",emoji:"🏆",desc:"التحدي النهائي",visual:"🧠☀️🌳",questions:[{q:"أي نبات تتوقع أن ينمو أفضل؟",opts:["نبات يحصل على ضوء مناسب", "نبات لا يحصل على ضوء كافٍ", "نبات محروم من كل احتياجاته", "لا يوجد فرق في كل الحالات"],a:0,exp:"الضوء المناسب يساعد النبات على صنع غذائه والنمو بصورة أفضل.",points:15},{q:"ما دور الجذور؟",opts:["امتصاص الماء من التربة", "صنع ضوء الشمس", "إنتاج الهواء بدلًا من كل شيء", "إيقاف النمو"],a:0,exp:"الجذور تمتص الماء من التربة.",points:15},{q:"صح أم خطأ: قلة الضوء قد تؤثر في نمو النبات.",opts:["صح", "خطأ"],a:0,exp:"صحيح، قلة الضوء قد تؤثر في نمو النبات.",points:15},{q:"ما الاحتياجات المذكورة للنمو الجيد؟",opts:["ضوء الشمس والماء والهواء", "الماء فقط", "الضوء فقط", "الهواء فقط"],a:0,exp:"النبات يحتاج إلى ضوء الشمس والماء والهواء.",points:15},{q:"أي تسلسل صحيح؟",opts:["بذرة، جذر، برعم، ساق وأوراق، نبات أكبر", "جذر، أوراق، بذرة، برعم", "نبات أكبر، بذرة، جذر", "أوراق، نبات أكبر، بذرة"],a:0,exp:"هذا هو الترتيب الصحيح.",points:20},{q:"ما الجزء الذي يمتص الماء من التربة؟",opts:["الجذور", "الأوراق", "ضوء الشمس", "الهواء"],a:0,exp:"الجذور تمتص الماء من التربة.",points:15},{q:"صح أم خطأ: النبات الذي يحصل على ضوء مناسب يستطيع صنع غذائه.",opts:["صح", "خطأ"],a:0,exp:"صحيح، الضوء المناسب يساعد النبات على صنع غذائه.",points:15},{q:"أي عبارة عن الهواء صحيحة؟",opts:["يحتاج إليه النبات لكي يعيش وينمو", "لا يحتاج إليه النبات أبدًا", "هو الذي يمتص الماء من التربة", "هو مرحلة نمو تأتي بعد البرعم"],a:0,exp:"يحتاج النبات إلى الهواء لكي يعيش وينمو.",points:15},{q:"ما الذي يساعد النبات على صنع غذائه؟",opts:["ضوء الشمس", "الجذور وحدها", "البذرة وحدها", "التربة دون ضوء"],a:0,exp:"ضوء الشمس يساعد النبات على صنع غذائه.",points:15},{q:"ما الترتيب الكامل الصحيح؟",opts:["بذرة ← خروج الجذر ← ظهور البرعم ← الساق والأوراق ← نبات أكبر", "جذر ← بذرة ← أوراق ← برعم", "نبات أكبر ← بذرة ← جذر", "أوراق ← برعم ← بذرة"],a:0,exp:"أحسنت! أتقنت تسلسل مراحل نمو النبات.",points:20}]}
+];
+let player="",points=0,completedStages=[],unlocked=0,stageIndex=0,qIndex=0,answered=false,streak=0,correctTotal=0;
+let earnedAnswers=[],earnedMini=[];
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("sunGrowthGame",JSON.stringify({player,points,completedStages,unlocked,streak,correctTotal,earnedAnswers,earnedMini}))}catch(e){}}
+function load(){try{let s=JSON.parse(localStorage.getItem("sunGrowthGame")||"null");if(s){player=s.player||"";points=s.points||0;completedStages=s.completedStages||[];unlocked=Math.max(s.unlocked||0,completedStages.length?Math.max(...completedStages)+1:0);streak=s.streak||0;correctTotal=s.correctTotal||0;earnedAnswers=s.earnedAnswers||[];earnedMini=s.earnedMini||[];$("studentName").value=player}}catch(e){}}
+function startGame(){let n=$("studentName").value.trim();if(!n){toast("اكتب اسمك الأول عشان نسجل إنجازك ✍️");$("studentName").focus();return}player=n;save();renderAll();toast("أهلًا يا "+player+"! رحلتك العلمية بدأت ☀️");goTo("journey")}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function goTo(id){
+ const allowed=["home","journey","dashboard","miniGames","miniGameArea","gameArea","leaderboard","certificatePanel"];
+ if(!allowed.includes(id))return;
+ document.querySelectorAll(".page-section").forEach(el=>el.classList.toggle("active-page",el.id===id));
+ document.querySelectorAll(".nav button[data-page]").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ const messages={home:"أهلاً بك! أنا نونو، هيا نبدأ 🌱",journey:"افتح مرحلة واحدة كل مرة.. أنت بطل! 🗺️",dashboard:"كل نقطة تقرّبك من لقب الخبير ⭐",miniGames:"وقت المرح والتحديات! 🎮",leaderboard:"هل ستصل إلى المركز الأول؟ 🏆",certificatePanel:"شهادتك تنتظرك بعد إكمال كل المراحل 📜",gameArea:"فكر جيدًا.. أنت تستطيع! 💡",miniGameArea:"ركز يا بطل! ✨"};
+ $("buddyMessage").textContent=messages[id]||"أنا أشجعك! 🌟";
+} 
+function buddyTip(){const tips=["تذكّر أن الجذور تمتص الماء من التربة 💧","ضوء الشمس يساعد النبات على صنع غذائه ☀️","تبدأ رحلة النمو بالبذرة ثم يخرج الجذر 🌱","النبات يحتاج إلى الماء والهواء والضوء 🍃"];toast(tips[Math.floor(Math.random()*tips.length)]);}
+
+function renderMap(){let box=$("stageMap");box.innerHTML="";stages.forEach((s,i)=>{let done=completedStages.includes(i),locked=i>unlocked;let el=document.createElement("div");el.className="stage "+(done?"done":locked?"locked":"current");el.innerHTML=(i===unlocked&&!done?'<span class="sunmarker">☀️</span>':'')+`<span class="emoji">${s.emoji}</span><h3>${i+1}. ${s.title}</h3><p>${s.desc}</p><div class="lock">${done?"✅ مكتملة":locked?"🔒 مقفلة":"✨ متاحة"}</div><button ${locked?"disabled":""} onclick="openStage(${i})">${done?"إعادة اللعب":locked?"مقفلة":"ابدأ المرحلة"}</button>`;box.appendChild(el)});$("stageCount").textContent=completedStages.length+" / "+stages.length+" مراحل"}
+function openStage(i){if(i>unlocked){toast("اجتز المرحلة السابقة أولًا 🔒");return}if(!player){goTo("home");toast("اكتب اسم الطالب وابدأ المغامرة أولًا");return}stageIndex=i;qIndex=0;answered=false;$("gameArea").classList.add("active");renderQuestion();goTo("gameArea")}
+function renderQuestion(){let s=stages[stageIndex],q=s.questions[qIndex];$("gameStageTag").textContent="المرحلة "+(stageIndex+1)+" من "+stages.length;$("gameTitle").textContent=s.title;$("questionCount").textContent=`السؤال ${qIndex+1} من ${s.questions.length}`;$("questionProgress").style.width=(qIndex/s.questions.length*100)+"%";$("questionVisual").textContent=s.visual;$("questionText").textContent=q.q;$("choices").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=qIndex===s.questions.length-1?"إنهاء المرحلة 🏁":"التالي ➜";q.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(0x0623+i)+") "+opt;b.onclick=()=>answer(i,b);$("choices").appendChild(b)});answered=false}
+function answer(i,btn){if(answered)return;answered=true;let q=stages[stageIndex].questions[qIndex],all=[...$("choices").children];all.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct")});let fb=$("feedback");fb.classList.add("show");if(i===q.a){btn.classList.add("correct");let answerKey=stageIndex+"-"+qIndex;let gained=earnedAnswers.includes(answerKey)?0:q.points;if(gained){earnedAnswers.push(answerKey);points+=gained}streak++;correctTotal++;fb.classList.add("good");fb.textContent=gained?"🌟 إجابة صحيحة! +"+gained+" نقطة. "+q.exp:"🌟 إجابة صحيحة! سبق أن حصلت على نقاط هذا السؤال. "+q.exp}else{btn.classList.add("wrong");streak=0;fb.classList.add("bad");fb.textContent="💡 حاول تذكر المعلومة: "+q.exp}save();renderDashboard();$("nextBtn").disabled=false;$("questionProgress").style.width=((qIndex+1)/stages[stageIndex].questions.length*100)+"%"}
+function nextQuestion(){if(!answered)return;let s=stages[stageIndex];if(qIndex<s.questions.length-1){qIndex++;renderQuestion();return}if(!completedStages.includes(stageIndex)){completedStages.push(stageIndex);completedStages.sort();if(stageIndex===unlocked&&unlocked<stages.length-1)unlocked++;points+=20;toast("أتممت المرحلة! مكافأة إكمال +20 نقطة 🎉")}else toast("أنهيت مراجعة المرحلة مرة أخرى!");save();$("gameArea").classList.remove("active");renderAll();if(completedStages.length===stages.length){$("certificate").classList.add("show");$("certLocked").classList.add("hidden");$("certName").textContent=player;$("certPoints").textContent=points;toast("مبروك! أكملت الرحلة وحصلت على الشهادة 🏆");goTo("certificatePanel")}else goTo("journey")}
+function getBadge(){if(completedStages.length===stages.length&&points>=200)return "gold";if(completedStages.length>=3)return "silver";if(completedStages.length>=1)return "bronze";return ""}
+function renderDashboard(){ $("playerLabel").textContent=player?("المستكشف: "+player):"لم تبدأ الرحلة بعد";
+let level=Math.floor(points/100)+1,levelNames=["مستكشف البذور","صديق الجذور","حارس الأوراق","بطل الشمس","خبير النمو","أسطورة الطبيعة"];
+let xp=points%100;$("levelName").textContent="المستوى "+level+" • "+(levelNames[Math.min(level-1,levelNames.length-1)]);
+$("levelHint").textContent=level>=levelNames.length?"وصلت إلى أعلى رتبة!":"باقي "+(100-xp)+" نقطة للمستوى التالي";
+$("xpProgress").style.width=xp+"%";$("xpText").textContent=xp+" / 100 XP";
+$("points").textContent=points;$("completed").textContent=completedStages.length+"/5";$("streak").textContent=correctTotal;$("overallProgress").style.width=(completedStages.length/5*100)+"%";$("progressText").textContent=completedStages.length===5?"🎉 أكملت كل المراحل! أنت مستكشف ضوء الشمس والنمو.":`أكملت ${completedStages.length} من 5 مراحل. ${5-completedStages.length} مراحل متبقية للوصول إلى الشهادة.`;let badge=getBadge();$("badgeCount").textContent=(badge?1:0)+(completedStages.length>=3?1:0)+(completedStages.length===5?1:0);let bs=[["bronze","🥉","برونزية","إتمام أول مرحلة",completedStages.length>=1],["silver","🥈","فضية","إتمام 3 مراحل",completedStages.length>=3],["gold","🥇","ذهبية","إتمام كل المراحل مع 200 نقطة أو أكثر",completedStages.length===5&&points>=200]];$("badges").innerHTML=bs.map(b=>`<div class="badge-card ${b[4]?"earned":"locked-badge"}"><span class="medal">${b[1]}</span><b>${b[2]}</b><div class="small">${b[3]}</div><div>${b[4]?"تم الحصول عليها":"🔒 لم تُفتح بعد"}</div></div>`).join("");if(completedStages.length===5){$("certificate").classList.add("show");$("certLocked").classList.add("hidden");$("certName").textContent=player;$("certPoints").textContent=points}}
+function renderLeaderboard(){let list=[];try{list=JSON.parse(localStorage.getItem("sunGrowthLeaders")||"[]")}catch(e){}if(player){let old=list.find(x=>x.name===player);if(old){old.points=Math.max(old.points,points);old.completed=Math.max(old.completed,completedStages.length)}else list.push({name:player,points,completed:completedStages.length});list.sort((a,b)=>b.points-a.points||b.completed-a.completed);list=list.slice(0,10);try{localStorage.setItem("sunGrowthLeaders",JSON.stringify(list))}catch(e){}}if(!list.length){$("leaderContent").textContent="ابدأ اللعب وسجّل نقاطك لتظهر لوحة المتصدرين.";return}$("leaderContent").innerHTML=`<table class="table"><thead><tr><th>الترتيب</th><th>اسم الطالب</th><th>النقاط ⭐</th><th>المراحل</th></tr></thead><tbody>${list.map((x,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${escapeHTML(x.name)}</td><td>${x.points}</td><td>${x.completed}/5</td></tr>`).join("")}</tbody></table>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderAll(){renderMap();renderDashboard();renderLeaderboard()}
+
+let miniType="",miniRound=0,miniAnswer=null,miniDone=false,miniSelected=[];
+const miniSets={
+order:{title:"🧩 رتّب مراحل النمو",rounds:[
+{prompt:"اضغط المراحل بالترتيب الصحيح من البداية للنهاية.",items:["ظهور البرعم","نبات أكبر","البذرة","الساق والأوراق","خروج الجذر"],answer:["البذرة","خروج الجذر","ظهور البرعم","الساق والأوراق","نبات أكبر"],exp:"الترتيب الصحيح: البذرة، خروج الجذر، ظهور البرعم، الساق والأوراق، نبات أكبر."},
+{prompt:"ما أول مرحلة في نمو النبات؟",items:["نبات أكبر","البذرة","الساق والأوراق"],answer:["البذرة"],exp:"تبدأ رحلة نمو النبات بالبذرة."}]},
+match:{title:"🔗 طابق الجزء بوظيفته",rounds:[
+{prompt:"اختر الوظيفة الصحيحة للجذور.",items:["امتصاص الماء من التربة","بداية نمو نبات جديد","مصدر الضوء"],answer:["امتصاص الماء من التربة"],exp:"الجذور تمتص الماء من التربة."},
+{prompt:"اختر ما يناسب ضوء الشمس.",items:["يساعد النبات على صنع غذائه","يمتص الماء من التربة","هو بداية نمو نبات جديد"],answer:["يساعد النبات على صنع غذائه"],exp:"ضوء الشمس يساعد النبات على صنع غذائه."},
+{prompt:"ما الذي يمثل بداية نمو نبات جديد؟",items:["البذرة","الجذور","الأوراق"],answer:["البذرة"],exp:"البذرة هي بداية نمو نبات جديد."}]},
+truefalse:{title:"✅ تحدي صح أم خطأ",rounds:[
+{prompt:"تحتاج النباتات إلى ضوء الشمس لكي تصنع غذاءها.",items:["صح","خطأ"],answer:["صح"],exp:"صحيح! ضوء الشمس يساعد النبات على صنع غذائه."},
+{prompt:"الجذور تمتص الماء من التربة.",items:["صح","خطأ"],answer:["صح"],exp:"صحيح! هذه وظيفة الجذور."},
+{prompt:"لا يحتاج النبات إلى الهواء لكي ينمو.",items:["صح","خطأ"],answer:["خطأ"],exp:"العبارة خطأ؛ يحتاج النبات إلى الهواء لكي يعيش وينمو."},
+{prompt:"تبدأ مراحل نمو النبات بالنبات الأكبر.",items:["صح","خطأ"],answer:["خطأ"],exp:"تبدأ المراحل بالبذرة."}]},
+spot:{title:"🔎 اكتشف العبارة الخطأ",rounds:[
+{prompt:"أي عبارة غير صحيحة؟",items:["ضوء الشمس يساعد النبات على صنع غذائه","النبات يحتاج إلى الماء","النبات لا يحتاج إلى الهواء"],answer:["النبات لا يحتاج إلى الهواء"],exp:"العبارة غير الصحيحة هي أن النبات لا يحتاج إلى الهواء؛ فهو يحتاج إليه لكي يعيش وينمو."},
+{prompt:"اختر العبارة غير الصحيحة.",items:["الجذور تمتص الماء","تبدأ حياة كثير من النباتات من بذرة","قلة الضوء لا تؤثر أبدًا في نمو النبات"],answer:["قلة الضوء لا تؤثر أبدًا في نمو النبات"],exp:"قلة الضوء قد تؤثر في نمو النبات."}]}
+};
+function startMini(type){if(!player){goTo("home");toast("اكتب اسم الطالب أولًا ✍️");return}miniType=type;miniRound=0;miniDone=false;miniSelected=[];$("miniGameArea").classList.add("active");renderMini();goTo("miniGameArea")}
+function closeMini(){$("miniGameArea").classList.remove("active");goTo("miniGames")}
+function renderMini(){let game=miniSets[miniType],r=game.rounds[miniRound];$("miniTitle").textContent=game.title;$("miniPrompt").textContent=r.prompt;$("miniPoints").textContent="الجولة "+(miniRound+1)+" / "+game.rounds.length;$("miniFeedback").className="feedback";$("miniFeedback").textContent="";$("miniBody").innerHTML="";miniSelected=[];miniDone=false;$("miniCheck").classList.remove("hidden");$("miniNext").classList.add("hidden");$("miniCheck").disabled=false;
+let items=[...r.items];if(miniType==="order")items.sort(()=>Math.random()-.5);
+items.forEach(item=>{let b=document.createElement("button");b.className="mini-tile";b.textContent=item;b.onclick=()=>{if(miniDone)return;if(miniType==="order"){if(!miniSelected.includes(item)){miniSelected.push(item);b.classList.add("selected");b.textContent=miniSelected.length+". "+item}}else{[...$("miniBody").children].forEach(x=>x.classList.remove("selected"));miniSelected=[item];b.classList.add("selected")}};$("miniBody").appendChild(b)})}
+function checkMini(){if(miniDone)return;let r=miniSets[miniType].rounds[miniRound];if(!miniSelected.length){toast("اختار إجابتك الأول 😊");return}miniDone=true;let correct=miniType==="order"?JSON.stringify(miniSelected)===JSON.stringify(r.answer):r.answer.includes(miniSelected[0])&&miniSelected.length===1;let fb=$("miniFeedback");fb.classList.add("show",correct?"good":"bad");fb.textContent=(correct?"🌟 ممتاز! +10 نقاط. ":"💡 راجع المعلومة. ")+r.exp;if(correct){let miniKey=miniType+"-"+miniRound;let gained=earnedMini.includes(miniKey)?0:10;if(gained){earnedMini.push(miniKey);points+=gained}correctTotal++;streak++;if(!gained)fb.textContent="🌟 إجابة صحيحة! سبق أن حصلت على نقاط هذه الجولة. "+r.exp;}else streak=0;[...$("miniBody").children].forEach(b=>{if(r.answer.includes(b.textContent.replace(/^\d+\.\s*/,"")))b.classList.add("correct")});$("miniCheck").classList.add("hidden");$("miniNext").classList.remove("hidden");$("miniNext").textContent=miniRound===miniSets[miniType].rounds.length-1?"إنهاء اللعبة 🏁":"التالي ➜";save();renderDashboard();renderLeaderboard()}
+function nextMini(){if(miniRound<miniSets[miniType].rounds.length-1){miniRound++;renderMini()}else{toast("انتهت اللعبة المصغرة! أحسنت 🎉");closeMini()}}
+
+
+
+function resetProgress(){
+ if(!confirm("هل تريد تصفير نقاطك ومراحلَك وشاراتك على هذا الجهاز؟"))return;
+ player="";points=0;completedStages=[];unlocked=0;streak=0;correctTotal=0;earnedAnswers=[];earnedMini=[];
+ try{localStorage.removeItem("sunGrowthGame")}catch(e){}
+ $("studentName").value="";$("gameArea").classList.remove("active");$("miniGameArea").classList.remove("active");
+ $("certificate").classList.remove("show");$("certLocked").classList.remove("hidden");
+ renderAll();toast("بدأنا مغامرة جديدة! اكتب اسمك 🌱");goTo("home");
+}
+
+load();renderAll();goTo("home");
+</script></body></html>
